@@ -272,7 +272,7 @@ td.botc{background:var(--rl)} td.botc .cv2{color:var(--r)}
 <header class="top"><div class="top-in"><div class="brand"><span class="logo">Alfa<b>mart</b></span><span class="t">DASHBOARD 20 TOKO</span></div>
 <div class="ctrl"><label>📅 Tgl <select id="tgl"></select></label><label>⏱ s/d <select id="jam"></select></label>
 <button class="btn" id="sync">⟳ Sinkron</button><a class="btn ghost" id="xls" target="_blank" rel="noopener">▦ Spreadsheet</a>
-<button class="btn ghost" id="prev">👁 Pratinjau Poster</button><button class="btn gold" id="down">⬇ Download Poster</button></div></div></header>
+<button class="btn ghost" id="prev">👁 Pratinjau Poster</button><button class="btn gold" id="down">⬇ Download Poster</button><button class="btn red" id="wa">📤 Kirim ke WA</button></div></div></header>
 <main id="report">
 <div class="hero"><div class="logo">Alfa<b>mart</b></div><h1><span class="h1">DASHBOARD</span><span class="h2">PENCAPAIAN 20 TOKO JEMBER</span><span class="pill" id="per"></span></h1><div class="tag">Bersama<b>Kita Bisa<br>Lebih Baik!</b></div></div>
 <div class="meta"><span id="upd">Memuat data…</span><span>Klik nama toko untuk rincian per jam</span></div>
@@ -285,7 +285,7 @@ td.botc{background:var(--rl)} td.botc .cv2{color:var(--r)}
 <section id="s-acc"><div class="sec-h"><h2>🧮 Akumulasi Bulan (s/d tanggal dipilih)</h2><button class="cam" data-dl="s-acc">📷 Gambar</button></div><div class="tw"><table class="t2" id="acc"></table></div></section>
 <div class="foot">Pastikan semua toko segera follow up laporan!</div></main>
 <div class="mdl" id="mdl"><div class="mbox"><div class="mh"><span id="mT"></span><button data-x>×</button></div><div class="mb tw" id="mB"></div></div></div>
-<div class="mdl" id="pm"><div class="mbox wide"><div class="mh"><span>🖼 Poster</span><button data-x>×</button></div><div class="mb"><img id="pimg" alt="Poster" style="width:100%"><div class="pv-act"><button class="btn gold" id="pdl">⬇ Download JPG</button><button class="btn red" id="psh">📤 Bagikan (WA)</button></div></div></div></div>
+<div class="mdl" id="pm"><div class="mbox wide"><div class="mh"><span>🖼 Poster</span><button data-x>×</button></div><div class="mb"><img id="pimg" alt="Poster" style="width:100%"><div class="pv-act"><button class="btn gold" id="pdl">⬇ Download JPG</button><button class="btn red" id="psh">📤 Kirim ke WA</button></div></div></div></div>
 <script>
 'use strict';
 const CFG={ID:'15I-OHpo8oERVCdRIjLgFlLLUaP3X-Geiy-17G31X7Jo',BULAN:'Januari 2027',YM:'2027-01',REFRESH:60};
@@ -348,38 +348,58 @@ function trend(){const v=[];for(let i=1;i<=d;i++)v.push(STORES.reduce((a,s)=>{co
  const mx=Math.max(1,...v);$('trend').innerHTML='<div class="tr7">'+v.map((x,i)=>`<div><small>${x?fmt(x):''}</small><b style="height:${x/mx*120}px"></b>${i+1}</div>`).join('')+'</div>'}
 function detail(kode){const s=STORES.find(x=>x.kode==kode),r=DAYS[d]?.[kode]||[];$('mT').textContent=`${s.nama} (${kode}) · Tgl ${d}`;
  const g=i=>filled(r[i])?esc(r[i]):'-';$('mB').innerHTML='<table class="t2"><tr><th>Jam</th><th>PSM</th><th>PWP</th><th>SERTIS</th><th>Seger</th></tr>'+JAM.map((h,b)=>`<tr><td>${h}</td><td>${g(3+b*3)}</td><td>${g(4+b*3)}</td><td>${g(5+b*3)}</td><td>${g(23+b)}</td></tr>`).join('')+`</table><p>New Member: shift 1 = ${g(18)}, shift 2 = ${g(19)}<br>Member: shift 1 = ${g(30)}, shift 2 = ${g(31)}</p>`;$('mdl').classList.add('on')}
-/* ---------- poster ---------- */
-let PB=null;
-function poster(){const c=document.createElement('canvas'),W=1620,H=2300;c.width=W;c.height=H;const x=c.getContext('2d');
- const box=(a,b,w,h,f)=>{x.fillStyle=f;x.beginPath();x.roundRect?x.roundRect(a,b,w,h,22):x.rect(a,b,w,h);x.fill()};
- const t=(s,a,b,z,f='#fff',al='left',mw)=>{x.font=`italic 800 ${z}px Montserrat,Arial`;x.fillStyle=f;x.textAlign=al;x.fillText(s,a,b,mw)};
- box(0,0,W,H,'#0b2a6e');t('DASHBOARD PENCAPAIAN',810,120,90,'#ffd21e','center');t('20 TOKO JEMBER',810,215,70,'#fff','center');t($('per').textContent,810,285,40,'#ffd21e','center');
- const w=worst();box(60,330,1500,150,'#e4162b');t(any()?'TOKO TERJELEK: '+w[0].nama:'BELUM ADA LAPORAN',810,425,60,'#fff','center',1440);
- const card=(a,b,title,rows)=>{box(a,b,735,450,'#fff');box(a,b,735,80,'#e4162b');t(title,a+30,b+55,38);rows.forEach((r,i)=>{const y=b+140+i*68;t((i+1)+'. '+r[0],a+30,y,32,'#0b2a6e','left',450);t(r[1],a+705,y,32,'#c70f20','right',210)})};
- IND.forEach(({k,l},i)=>card(60+(i%2)*765,510+Math.floor(i/2)*480,'5 TERBAWAH '+l,any()?low(k).map(o=>[o.nama,show(k,o.m[k])]):[]));
- card(60,1950-0,'TOP 5 RANKING',any()?[...ROWS].sort((a,b)=>a.rank-b.rank).slice(0,5).map(o=>[o.nama,pc(o.skor)]):[]);
- card(825,1950,'TELEPON AC',any()?w.map(o=>[o.nama,focus(o).l]):[]);
- c.height;return c}
-async function makePoster(){await document.fonts.ready;let c=poster();const c2=document.createElement('canvas');c2.width=c.width;c2.height=2460;const x=c2.getContext('2d');x.fillStyle='#0b2a6e';x.fillRect(0,0,c2.width,c2.height);x.drawImage(c,0,0);x.fillStyle='#ffd21e';x.font='italic 800 38px Montserrat,Arial';x.textAlign='center';x.fillText('Pastikan semua toko segera follow up laporan!',810,2440);
- PB=await new Promise(r=>c2.toBlob(r,'image/jpeg',.92));return URL.createObjectURL(PB)}
-const fname=()=>`Poster_Tgl${d}_${JAM[$('jam').value].replace(':','')}.jpg`;
-function save(href,n){const a=document.createElement('a');a.href=href;a.download=n;a.click()}
-$('down').onclick=$('pdl').onclick=async()=>{if(ROWS.length)save(await makePoster(),fname())};
-$('prev').onclick=async()=>{if(!ROWS.length)return;$('pimg').src=await makePoster();$('pm').classList.add('on')};
-$('psh').onclick=()=>{const f=new File([PB],fname(),{type:'image/jpeg'});navigator.canShare?.({files:[f]})?navigator.share({files:[f]}).catch(()=>{}):alert('Bagikan tidak didukung di perangkat ini. Pakai Download JPG.')};
-function snap(id){const go=()=>html2canvas($(id),{scale:2,backgroundColor:'#0a2a6b'}).then(c=>save(c.toDataURL(),id+'_tgl'+d+'.png')).catch(e=>alert(e.message));if(window.html2canvas)return go();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=go;s.onerror=()=>alert('Modul gambar gagal dimuat');document.head.appendChild(s)}
+/* ---------- poster 1080x1920 ---------- */
+let PB=null,PU='',seq=0,loaded=0,jamAuto=true;
+const FF='Montserrat,Arial,sans-serif';
+function poster(){const S=1.5,W=1080,H=1920,c=document.createElement('canvas');c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.scale(S,S);
+ const box=(a,b,w,h,f,r=18)=>{x.fillStyle=f;x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h);x.fill()};
+ const t=(s,a,b,z,f='#fff',al='left',mw)=>{const font=()=>x.font=`italic 800 ${z}px ${FF}`;font();while(mw&&z>12&&x.measureText(s).width>mw){z--;font()}x.fillStyle=f;x.textAlign=al;x.fillText(s,a,b)};
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0f4cae');bg.addColorStop(.35,'#0a2a6b');bg.addColorStop(1,'#04153d');box(0,0,W,H,bg,0);
+ t('DASHBOARD PENCAPAIAN',540,82,66,'#ffd21e','center',1020);t('20 TOKO JEMBER',540,140,46,'#fff','center');
+ box(240,160,600,50,'#ffc61a',25);t($('per').textContent,540,194,28,'#0a2a6b','center',560);
+ const w=worst(),lap=ROWS.filter(o=>o.lapor).length;
+ box(30,228,1020,124,'#e4162b');t('TOKO TERJELEK',540,262,24,'#ffe3e6','center');t(w[0].nama,540,310,48,'#fff','center',980);t(`Fokus ${focus(w[0]).l} · rata capaian ${pc(w[0].skor)} · lapor ${lap}/${ROWS.length} toko`,540,340,20,'#fff','center',980);
+ IND.forEach(({k,l},i)=>{const m=area(k),a=30+i*172;box(a,366,160,108,'#fff',14);t(l,a+80,394,17,'#0a2a6b','center',148);t(pc(m.a),a+80,433,34,col(m.a),'center',148);t(k=='mem'?pc(m.v)+' dari '+pc(m.t):show(k,m),a+80,461,16,'#5d6f93','center',148)});
+ const card=(i,title,rows,note,head='#e4162b')=>{const a=30+(i%2)*516,b=490+Math.floor(i/2)*336;box(a,b,504,322,'#fff');box(a,b,504,56,head);t(title,a+20,b+38,27,'#fff','left',464);
+  rows.forEach((r,n)=>{const y=b+92+n*45;if(n%2)box(a+8,y-29,488,43,'#eef4ff',8);t((n+1)+'. '+r[0],a+20,y,23,'#0b2a6e','left',r[2]?270:310);t(r[1],a+(r[2]?396:484),y,22,'#c70f20','right',110);if(r[2])t(r[2],a+484,y,22,'#0b2a6e','right',74)});
+  if(note)t(note,a+252,b+312,15,'#5d6f93','center',480)};
+ IND.forEach(({k,l},i)=>{const r=low(k),last=r[r.length-1].m[k].a,more=ROWS.filter(o=>o.m[k].a===last&&!r.includes(o)).length;
+  card(i,'5 TERBAWAH '+l,r.map(o=>[o.nama,show(k,o.m[k]),k=='mem'?'':pc(o.m[k].a)]),more?`+${more} toko lain dengan capaian sama (${pc(last)})`:'')});
+ card(6,'TOP 5 RANKING',[...ROWS].sort((a,b)=>a.rank-b.rank).slice(0,5).map(o=>[o.nama,pc(o.skor)]),'Rata-rata capaian 6 indikator','#0f9d58');
+ card(7,'TELEPON AC',w.map(o=>[o.nama,focus(o).l]),'5 toko terbawah dan indikator fokusnya');
+ box(30,1840,1020,58,'#ffc61a');t('Pastikan semua toko segera follow up laporan!',540,1878,28,'#0a2a6b','center',990);
+ return c}
+const ready=()=>loaded==d&&ROWS.length&&any();
+const fname=()=>`Poster_Tgl${String(d).padStart(2,'0')}_${JAM[$('jam').value].replace(':','')}.jpg`;
+/* poster disiapkan otomatis setiap data berubah, jadi tombol WA langsung jalan */
+async function prepare(){const n=++seq;PB=null;PU='';if(!ready())return;
+ try{await Promise.all([800,900].map(w=>document.fonts.load(`italic ${w} 20px Montserrat`)))}catch(e){}
+ if(n!=seq||!ready())return;const c=poster(),url=c.toDataURL('image/jpeg',.92),name=fname();
+ c.toBlob(b=>{if(n!=seq||!b)return;PU=url;PB=new File([b],name,{type:'image/jpeg'});if($('pm').classList.contains('on'))$('pimg').src=url},'image/jpeg',.92)}
+function toast(m){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');e.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;max-width:520px;margin:auto;z-index:200;background:#fff;color:#0b1f4d;border:3px solid #ffc61a;border-radius:14px;padding:12px 16px;text-align:center;font-weight:800';document.body.appendChild(e)}e.textContent=m;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,8000)}
+function save(blob,n){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+function need(){if(PB)return true;toast(loaded!=d?'Data masih disinkron, coba sebentar lagi.':!any()?'Belum ada laporan untuk tanggal ini.':'Poster sedang disiapkan, tekan sekali lagi.');return false}
+function download(){if(!need())return;save(PB,PB.name);toast('Poster diunduh. Kalau tidak muncul, buka halaman di Chrome/Safari, atau tekan lama gambar pratinjau.')}
+function shareWA(){if(!need())return;const data={files:[PB],title:'Dashboard 20 Toko Jember',text:`Pencapaian ${$('per').textContent}. Pastikan semua toko segera follow up laporan!`};
+ const manual=()=>{save(PB,PB.name);window.open('https://web.whatsapp.com/','_blank');toast('Poster sudah diunduh. Di WhatsApp, pilih grup lalu lampirkan gambarnya.')};
+ if(navigator.canShare?.({files:[PB]}))navigator.share(data).catch(e=>{if(e.name!='AbortError')manual()});else manual()}
+$('down').onclick=$('pdl').onclick=download;
+$('wa').onclick=$('psh').onclick=shareWA;
+$('prev').onclick=()=>{if(!need())return;$('pimg').src=PU;$('pm').classList.add('on')};
+function snap(id){const go=()=>html2canvas($(id),{scale:2,backgroundColor:'#0a2a6b',windowWidth:1200,onclone:doc=>doc.body.classList.add('exporting')}).then(c=>c.toBlob(b=>save(b,id+'_tgl'+d+'.png'))).catch(e=>alert(e.message));if(window.html2canvas)return go();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=go;s.onerror=()=>alert('Modul gambar gagal dimuat');document.head.appendChild(s)}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]'),g=e.target.closest('[data-dl]');if(s){e.preventDefault();detail(s.dataset.s)}if(g)snap(g.dataset.dl);if(e.target.closest('[data-x]')||e.target.classList.contains('mdl'))document.querySelectorAll('.mdl').forEach(m=>m.classList.remove('on'))});
 let busy=false;
 async function load(all){if(busy)return;busy=true;const n=d;$('upd').textContent='Menyinkron…';
  try{await targets();const need=[];for(let i=1;i<=n;i++)if(all||!DAYS[i]||i==n)need.push(i);for(let i=0;i<need.length;i+=6)await Promise.all(need.slice(i,i+6).map(day));
-  render();$('upd').textContent='Terakhir disinkron: '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})}
+  if(n!=d)return;if(jamAuto){let last=0;Object.values(DAYS[n]).forEach(r=>{for(let b=1;b<4;b++)if([3+b*3,4+b*3,5+b*3,23+b].some(i=>filled(r[i])))last=Math.max(last,b)});$('jam').value=last}
+  loaded=n;render();prepare();$('upd').textContent='Terakhir disinkron: '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})}
  catch(e){$('upd').textContent='Gagal sinkron: '+e.message}finally{busy=false;if(n!=d)load()}}
 const now=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Jakarta'});
 d=now.slice(0,7)==CFG.YM?+now.slice(8):now<CFG.YM?1:31;
 for(let i=1;i<=31;i++)$('tgl').add(new Option(i,i));$('tgl').value=d;
 JAM.forEach((h,i)=>$('jam').add(new Option(h,i)));$('jam').value=3;IND.forEach(i=>$('ind').add(new Option(i.l,i.k)));
 $('xls').href=URL0+'/edit';
-$('tgl').onchange=e=>{d=+e.target.value;load()};$('jam').onchange=()=>ROWS.length&&render();$('ind').onchange=()=>ROWS.length&&bars();
+$('tgl').onchange=e=>{d=+e.target.value;jamAuto=true;loaded=0;prepare();load()};$('jam').onchange=()=>{jamAuto=false;if(ROWS.length){render();prepare()}};$('ind').onchange=()=>ROWS.length&&bars();
 $('sync').onclick=()=>load(true);
 setInterval(()=>{if(!document.hidden)load()},CFG.REFRESH*1000);setInterval(()=>{if(!document.hidden)load(true)},3e5);
 load(true);
