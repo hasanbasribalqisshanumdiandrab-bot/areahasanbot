@@ -18,5 +18,11 @@ Spreadsheet harus **Share → Siapa saja yang memiliki link → Viewer**.
 - Isi PSM/PWP/SERTIS/Seger per jam sebagai tambahan di jam itu, bukan angka kumulatif.
 - Member % diisi per shift, contoh 55% atau 55.
 
+## Poster & WhatsApp
+- Poster (1620×2880) disiapkan otomatis setelah data tersinkron.
+- **Kirim ke WA**: di HP membuka menu bagikan, pilih WhatsApp lalu grupnya. Jika tidak didukung, poster diunduh dan WhatsApp Web dibuka.
+- Filter jam otomatis memakai jam terakhir yang sudah diisi.
+- Di WhatsApp pilih kualitas **HD** agar tulisan tetap tajam.
+
 ## Ganti bulan
 Ubah `ID`, `BULAN`, dan `YM` di blok `CFG` pada `index.html`.
